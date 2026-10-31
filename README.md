@@ -20,17 +20,21 @@ docs/compare.html                 訳語比較（2つ以上の辞書に現れる
 ```
 
 `data/` の2ファイルと `docs/` の一覧ページは、このリポジトリの外にある変換プログラム
-`法律辞書・法律辞典/program/build.py` が、元データ `法律辞書・法律辞典/data/*.json`（JSON-LD）から生成する。
+`juridic/program/build.py` が、元データ `juridic/data/*.json`（JSON-LD）から生成する。
 
 ## データの更新
 
-`法律辞書・法律辞典/data/` の JSON-LD を差し替え・追加したら、`法律辞書・法律辞典/` 直下で:
+`juridic/data/` の JSON-LD を差し替え・追加したら、`juridic/` 直下で:
 
 ```
 python program/build.py
 ```
 
 新しい辞書を追加した場合は、`program/build.py` の `DICTS` に略称・刊年・言語の向き・校正状況を書き足す。
+
+変換は、中身が変わったファイルだけを書き出す（中身の同じファイルは書き直さないので、Dropbox で同期されない）。
+書き出す中身は、まずこのリポジトリの git の版（最後にコミット・git add した版。ファイルがそのときのままのとき）と、次に前回書き出した版（大きさとハッシュの記録 `juridic/build/written/juridic.tsv`）と比べる（このリポジトリのファイルは読まない）。
+`build.py` は `__pycache__` を作らない。
 
 ## 検索の仕組み
 
