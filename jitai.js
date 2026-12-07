@@ -1,4 +1,5 @@
-// 「新字体で表示」の切り替え（caseda の「新字体で表示」と同じ働き。法律新聞・明治法律辞書検索で同じファイルを使う。正本は shinbun/program/assets/jitai.js で、juridic/github/jitai.js はその写し）
+// 「新字体で表示」の切り替え（caseda の「新字体で表示」と同じ働き。法律新聞・明治法律辞書検索・司法省日誌で同じファイルを使う。
+//   正本は shinbun/program/assets/jitai.js で、juridic/github/jitai.js はその写し。司法省日誌は build.py が変換のときにこのファイルを写す）
 //   ボタン: <button class="tool" data-action="normalize" data-root="本文のセレクタ" data-table="kanji.json の URL" aria-pressed="false">
 //   kanji.json は変換プログラムが法律情報基盤の共通の対応表 kanji_normalize.tsv（旧字<TAB>新字）から書き出す { 旧字: 新字 }。
 //   押すと本文の文字を新字に置き換え、もう一度押すと元の文字に戻す（元の文字は覚えておく）。
@@ -28,6 +29,14 @@
     for (const ch of originals.get(node)) out += t.get(ch) ?? ch;
     if (out !== node.nodeValue) node.nodeValue = out;
   }
+
+  // 新字体で表示している間も、元の文字で要素の文字列を取り出せるようにする（textContent の代わり。
+  // 司法省日誌の校正フォーム（proof.js）と同名の人物の照合が使う）
+  window.jitaiText = (el) => {
+    let s = '';
+    for (const node of textNodes(el)) s += originals.get(node) ?? node.nodeValue;
+    return s;
+  };
 
   // 新字体で表示している間に root に足されたもの（検索し直した結果・「さらに表示」など）も置き換える
   const observer = new MutationObserver((records) => {
