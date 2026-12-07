@@ -492,9 +492,8 @@ function buildDictUi() {
     `<label><input type="checkbox" value="${i}" checked> ${dictLabel(d)}</label>`).join('');
   $('dict-list').innerHTML = state.dicts.map((d) =>
     `<tr><td class="muted-cell">${d.year}</td>`
-    + `<td><a href="docs/${encodeURIComponent(d.id)}.html">${esc(d.title)}</a></td>`
+    + `<td><a href="docs/${encodeURIComponent(d.id)}.html">${esc(d.title)}</a>${d.status ? ` <span class="muted-cell">（${esc(d.status)}）</span>` : ''}</td>`
     + `<td class="muted-cell">${esc(d.dir)}</td>`
-    + `<td class="muted-cell">${esc(d.status || '')}</td>`
     + `<td class="num-cell">${d.count.toLocaleString()}</td></tr>`).join('');
 }
 
@@ -504,11 +503,8 @@ function bindEvents() {
     if (ev.key === 'Enter') runSearch({ push: true, send: true });
   });
   $('go').addEventListener('click', () => runSearch({ push: true, send: true }));
-  $('clear').addEventListener('click', () => {
-    $('q').value = '';
-    runSearch({ push: true });
-    $('q').focus();
-  });
+  // 欄の「×」（ブラウザが出すもの）で消したときは、結果を消して元の表示に戻す
+  $('q').addEventListener('search', () => { if (!$('q').value.trim()) runSearch({ push: true }); });
   document.querySelectorAll('input[name=mode]').forEach((x) => x.addEventListener('change', () => runSearch()));
   $('dict-filter').addEventListener('change', () => runSearch());
   $('more').addEventListener('click', renderMore);

@@ -21,19 +21,21 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body class="bg-gray-50 text-gray-900 min-h-screen font-sans">
+<a class="skip" href="#main">本文へ移動</a>
 
 <header class="lp-header">
   <div class="lp-header-inner">
-    <div class="title-box"><h1 class="lp-title"><a href="https://law-platform.jp/">法律情報基盤</a></h1><h2 class="lp-subtitle"><a href="https://law-platform.jp/"> - Legal Information Platform - </a></h2></div>
+    <div class="title-box"><p class="lp-title"><a href="https://law-platform.jp/">法律情報基盤</a></p><p class="lp-subtitle"><a href="https://law-platform.jp/"> - Legal Information Platform - </a></p></div>
   </div>
 </header>
 
-<div class="max-w-5xl mx-auto px-4 pt-8">
+<div class="max-w-5xl mx-auto px-4 pt-8" id="main">
 
-  <p class="doc-back doc-back-top"><a href="../">← 明治法律辞書検索</a></p>
+  <!-- サイト名はトップページと同じ位置・大きさに出し、押すとトップページへ（caseda・SCAPIN-DB と同じ） -->
+  <div class="mb-6 fade-down"><p class="site-title text-2xl font-bold text-gray-900 tracking-wide"><a href="../">明治法律辞書検索</a></p></div>
 
   <div class="mb-6 fade-down">
-    <h1 id="top" class="text-2xl font-bold text-gray-900 tracking-wide">訳語比較（日本語から）</h1>
+    <h1 id="top" class="text-xl font-bold text-gray-900 tracking-wide">訳語比較（日本語から）</h1>
     <nav class="cmp-tabs" aria-label="比較の起点"><a href="compare.html">フランス語から</a><a aria-current="page">日本語から</a></nav>
     <p class="mt-3 text-base text-gray-600 leading-relaxed">収録辞書のうち2つ以上に同じ日本語（見出し語または訳語）が現れるものについて、各辞書がそれに当てた外国語を並べる。日本語は旧字・新字、カタカナ・ひらがなの違いをそろえ、括弧書きを除いて突き合わせた。フランス語は大文字・小文字をそろえ、括弧書きを除いて比べ、他の辞書と一致するものを<span class="cmp-key match">緑</span>、一致しないものを<span class="cmp-key diff">橙</span>で示す。各語から辞書の項目へ移れる。法律大辭典の英語・独語は灰色で添える。</p>
   </div>
@@ -56,6 +58,7 @@
     <span id="f-count" class="cmp-count"></span>
   </section>
 
+  <div class="toolbar" role="toolbar" aria-label="表示の設定"><button type="button" class="tool" data-action="normalize" data-root="#cmp-body" data-table="../data/kanji.json" aria-pressed="false">新字体で表示</button></div>
   <table class="cmp-table">
     <thead><tr><th>日本語</th><th>佛和法律字彙<span class="cmp-year">（1886）</span></th><th>民法應用字解<span class="cmp-year">（1887）</span></th><th>法律大辭典<span class="cmp-year">（1908）</span></th></tr></thead>
     <tbody id="cmp-body">
@@ -729,6 +732,7 @@
   apply();
 })();
 </script>
+<script src="../jitai.js" defer></script>
 
 <footer class="lp-footer">
   <div class="lp-footer-inner">

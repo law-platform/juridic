@@ -13,13 +13,16 @@
 
 ```
 index.html / app.js / style.css   画面と検索ロジック
+jitai.js                          docs/ のページと検索結果の右上の「新字体で表示」（オン・オフはタブを閉じるまで覚え、ほかのページでも同じ表示にする。法律新聞の program/assets/jitai.js の写し）
+viewer.js                         各項目の「原本 →」で、国立国会図書館の原本画像（IIIF）を画面の右に開く（docs/ のページと検索結果。SCAPIN-DB と同じ作り）
 data/entries.json                 見出し・読み・対訳・出典（最初に読み込む）
 data/defs.json                    語釈本文（見出しの後に読み込む）
+data/kanji.json                   旧字→新字の対応表（共通の kanji_normalize.tsv から。jitai.js が使う）
 docs/<書誌ID>.html                辞書ごとの全項目一覧（トップの収録辞書の表からリンク）
 docs/compare.html                 訳語比較（2つ以上の辞書に現れるフランス語ごとに各辞書の訳語を並べる）
 ```
 
-`data/` の2ファイルと `docs/` の一覧ページは、このリポジトリの外にある変換プログラム
+`data/` のファイルと `docs/` の一覧ページは、このリポジトリの外にある変換プログラム
 `juridic/program/build.py` が、元データ `juridic/data/*.json`（JSON-LD）から生成する。
 
 ## データの更新
@@ -30,7 +33,7 @@ docs/compare.html                 訳語比較（2つ以上の辞書に現れる
 python program/build.py
 ```
 
-新しい辞書を追加した場合は、`program/build.py` の `DICTS` に略称・刊年・言語の向き・校正状況を書き足す。
+新しい辞書を追加した場合は、`program/build.py` の `DICTS` に略称・刊年・言語の向きを書き足す（校正していない辞書は status に「未校正」と書く。校正済みは書かない）。
 
 変換は、中身が変わったファイルだけを書き出す（中身の同じファイルは書き直さないので、Dropbox で同期されない）。
 書き出す中身は、まずこのリポジトリの git の版（最後にコミット・git add した版。ファイルがそのときのままのとき）と、次に前回書き出した版（大きさとハッシュの記録 `juridic/build/written/juridic.tsv`）と比べる（このリポジトリのファイルは読まない）。

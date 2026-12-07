@@ -24,7 +24,6 @@
 .browse-table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
 .browse-table .col-year { width: 64px; }
 .browse-table .col-dir { width: 104px; }
-.browse-table .col-status { width: 84px; }
 .browse-table .col-count { width: 72px; text-align: right; }
 .browse-table th {
   text-align: left;
@@ -57,17 +56,27 @@
   background: #fff;
 }
 #q:focus { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
-#q::-webkit-search-cancel-button { display: none; }
-#clear {
+/* サイト名: ふだんは見出しのまま。マウスを載せると青くなり、押せることが分かる（トップページと一覧のページで同じ。caseda と同じ） */
+.site-title a { transition: color .15s; }
+.site-title a:hover { color: var(--accent); }
+/* 一覧・訳語比較のページの表示の切り替え（右上。オンのときは青地に ✓。caseda・法律新聞と同じ） */
+.toolbar { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-bottom: 8px; }
+/* トップページでは、検索結果を出している間（#intro を隠している間）だけ出す */
+#intro:not([hidden]) + .toolbar { display: none; }
+.tool {
   font: inherit;
-  width: 44px;
-  border: 1px solid #d1d5db;
-  border-radius: 6px;
+  font-size: 0.8125rem;
+  padding: 4px 12px;
+  color: #374151;
   background: #fff;
-  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  box-shadow: var(--shadow);
   cursor: pointer;
 }
-#clear:hover { background: #f3f4f6; }
+.tool:hover { background: #f3f4f6; }
+.tool[aria-pressed=true] { background: var(--accent-soft); border-color: #bfdbfe; color: #1d4ed8; }
+.tool[aria-pressed=true]::before { content: "✓ "; }
 /* 検索ボタン（SCAPIN-DB の Search ボタンと同じ） */
 #go {
   font: inherit;
@@ -106,6 +115,8 @@
   margin-bottom: 16px;
 }
 .entry.focus { outline: 3px solid #eda100; outline-offset: 2px; }
+/* 原本を右のビューア（viewer.js）で開いている項目 */
+.entry.viewing { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 
 .entry-meta {
   display: flex;
@@ -231,7 +242,7 @@ mark { background: #fef08a; color: inherit; padding: 0 1px; border-radius: 2px; 
 .toc-grid a:hover { background: var(--accent-soft); }
 
 /* 数千件のカードを並べるので、画面外のカードは描画を省く */
-.doc-entry { content-visibility: auto; contain-intrinsic-size: auto 160px; scroll-margin-top: 48px; }  /* 上端に固定した「← 明治法律辞書検索」に隠れないように */
+.doc-entry { content-visibility: auto; contain-intrinsic-size: auto 160px; scroll-margin-top: 16px; }
 .doc-entry:target { outline: 3px solid #eda100; outline-offset: 2px; }
 
 /* ── 訳語比較ページ（docs/compare.html） ── */
@@ -373,6 +384,9 @@ mark { background: #fef08a; color: inherit; padding: 0 1px; border-radius: 2px; 
 }
 
 /* ── 法律情報基盤（law-platform.jp）と同じヘッダー・フッター ── */
+/* 「本文へ移動」: ふだんは画面の外に置き、キーボードで選んだときだけ左上に出す（caseda と同じ） */
+.skip { position: absolute; left: -999px; top: 8px; background: #fff; padding: 8px 12px; border-radius: 6px; z-index: 60; }
+.skip:focus { left: 8px; }
 .lp-header { background-color: #002060; }
 .lp-header-inner {
   display: flex;
@@ -413,3 +427,49 @@ mark { background: #fef08a; color: inherit; padding: 0 1px; border-radius: 2px; 
 .lp-footer a { color: #485fc7; text-decoration: none; }
 .lp-footer a:hover { color: #363636; }
 .lp-footer img { display: inline; height: auto; max-width: 100%; vertical-align: baseline; }
+
+/* ── 原本画像ビューア（viewer.js。IIIF。SCAPIN-DB・arthis と同じ作り） ── */
+#viewer {
+  position: fixed;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  background: #1f2937;
+  color: #e5e7eb;
+  font-size: 0.875rem;
+}
+#viewer[hidden] { display: none; }
+.viewer-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  padding: 6px 10px;
+  background: #111827;
+}
+.viewer-bar button {
+  font: inherit;
+  min-width: 32px;
+  height: 28px;
+  padding: 0 8px;
+  color: #e5e7eb;
+  background: #374151;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.viewer-bar button:hover { background: #4b5563; }
+.viewer-bar .label { font-variant-numeric: tabular-nums; min-width: 7em; text-align: center; }
+.viewer-bar a { color: #93c5fd; text-decoration: none; white-space: nowrap; }
+.viewer-bar a:hover { text-decoration: underline; }
+.viewer-bar .spacer { flex: 1; }
+#viewer-canvas { position: relative; flex: 1; min-height: 0; }
+.viewer-msg { position: absolute; inset: 0; display: grid; place-items: center; color: #9ca3af; pointer-events: none; }
+@media (min-width: 1024px) {
+  #viewer { top: 0; right: 0; bottom: 0; width: 46vw; border-left: 1px solid #111827; }
+  body.viewer-open { padding-right: 46vw; }
+}
+@media (max-width: 1023px) {
+  #viewer { left: 0; right: 0; bottom: 0; height: 48vh; }
+  body.viewer-open { padding-bottom: 48vh; }
+}

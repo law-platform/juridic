@@ -21,23 +21,23 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="bg-gray-50 text-gray-900 min-h-screen font-sans">
+<a class="skip" href="#main">本文へ移動</a>
 
 <header class="lp-header">
   <div class="lp-header-inner">
-    <div class="title-box"><h1 class="lp-title"><a href="https://law-platform.jp/">法律情報基盤</a></h1><h2 class="lp-subtitle"><a href="https://law-platform.jp/"> - Legal Information Platform - </a></h2></div>
+    <div class="title-box"><p class="lp-title"><a href="https://law-platform.jp/">法律情報基盤</a></p><p class="lp-subtitle"><a href="https://law-platform.jp/"> - Legal Information Platform - </a></p></div>
   </div>
 </header>
 
-<div class="max-w-3xl mx-auto px-4 pt-8">
+<div class="max-w-3xl mx-auto px-4 pt-8" id="main">
 
   <div class="mb-6 fade-down">
-    <h1 class="text-2xl font-bold text-gray-900 tracking-wide"><a href="./">明治法律辞書検索</a></h1>
+    <h1 class="site-title text-2xl font-bold text-gray-900 tracking-wide"><a href="./">明治法律辞書検索</a></h1>
   </div>
 
   <section class="search-panel" aria-label="検索">
     <div class="search-row">
       <input id="q" type="search" autocomplete="off" aria-label="検索語">
-      <button id="clear" type="button" title="クリア" aria-label="クリア">×</button>
       <button id="go" type="button">検索</button>
     </div>
 
@@ -56,7 +56,7 @@
   <section id="intro">
     <table class="browse-table">
       <thead>
-        <tr><th class="col-year">刊年</th><th>書名</th><th class="col-dir">対訳</th><th class="col-status">校正</th><th class="col-count">項目数</th></tr>
+        <tr><th class="col-year">刊年</th><th>書名</th><th class="col-dir">対訳</th><th class="col-count">項目数</th></tr>
       </thead>
       <tbody id="dict-list"></tbody>
     </table>
@@ -69,6 +69,8 @@
     </div>
   </section>
 
+  <!-- 検索結果の「新字体で表示」（jitai.js。辞書のページと同じ）。検索結果を出している間だけ出す（style.css） -->
+  <div class="toolbar" role="toolbar" aria-label="表示の設定"><button type="button" class="tool" data-action="normalize" data-root="#results" data-table="data/kanji.json" aria-pressed="false">新字体で表示</button></div>
   <section id="results" aria-live="polite"></section>
   <div id="more-wrap" class="more-wrap" hidden><button id="more" type="button"></button></div>
 
@@ -87,5 +89,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/minisearch@7.1.2/dist/umd/index.min.js"></script>
 <script src="app.js"></script>
+<script src="jitai.js" defer></script>
+<script src="viewer.js" defer></script>
 </body>
 </html>
